@@ -1,4 +1,4 @@
-package com.tarasov.tic_tac_toe.webSocket;
+package com.tarasov.tic_tac_toe;
 
 import com.tarasov.tic_tac_toe.webSocket.events.Greeting;
 import com.tarasov.tic_tac_toe.webSocket.events.HelloMessage;
