@@ -13,15 +13,15 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class GameController {
 
-    @MessageMapping("/game")
-    @SendTo("/topic/grid")
-    public GamePlayerMadeMoveEvent hello1(HelloMessage message) {
-        return new GamePlayerMadeMoveEvent();
-    }
-
-    @MessageMapping("/game")
-    @SendTo("/topic/grid")
-    public GameGridChangedEvent hello(HelloMessage message) {
-        return new GameGridChangedEvent();
-    }
+//    @MessageMapping("/game")
+//    @SendTo("/topic/grid")
+//    public GamePlayerMadeMoveEvent hello1(HelloMessage message) {
+//        return new GamePlayerMadeMoveEvent();
+//    }
+//
+//    @MessageMapping("/game")
+//    @SendTo("/topic/grid")
+//    public GameGridChangedEvent hello(HelloMessage message) {
+//        return new GameGridChangedEvent();
+//    }
 }

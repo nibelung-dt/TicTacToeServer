@@ -4,9 +4,9 @@ import com.tarasov.tic_tac_toe.auth.UserRepository;
 import com.tarasov.tic_tac_toe.lobby.dto.UserResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-
 import java.util.Comparator;
 import java.util.List;
+
 
 @Service
 @RequiredArgsConstructor

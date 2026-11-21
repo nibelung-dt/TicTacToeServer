@@ -7,14 +7,14 @@ import java.util.ArrayList;
 import java.util.Optional;
 
 
-public interface GameRepository extends JpaRepository<UserEntity, Long> {
-    Optional<ArrayList<CellType>> changeGameGrid(
-            Long gameSessionId,
-            ArrayList<CellType> gameGrid
-            );
-
-    Optional<ArrayList<CellType>> sendCurrentGameGrid(
-            Long gameSessionId,
-            ArrayList<CellType> gameGrid
-    );
-}
+//public interface GameRepository extends JpaRepository<UserEntity, Long> {
+//    Optional<ArrayList<CellType>> changeGameGrid(
+//            Long gameSessionId,
+//            ArrayList<CellType> gameGrid
+//            );
+//
+//    Optional<ArrayList<CellType>> sendCurrentGameGrid(
+//            Long gameSessionId,
+//            ArrayList<CellType> gameGrid
+//    );
+//}

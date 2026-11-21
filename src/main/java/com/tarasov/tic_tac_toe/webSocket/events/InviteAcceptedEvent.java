@@ -1,4 +1,6 @@
 package com.tarasov.tic_tac_toe.webSocket.events;
 
-public class InviteAcceptedEvent {
-}
+import java.util.UUID;
+
+
+public record InviteAcceptedEvent(UUID inviteId, UUID gameId) { }

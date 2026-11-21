@@ -1,4 +1,7 @@
 package com.tarasov.tic_tac_toe.webSocket.events;
 
-public class InviteReceivedEvent {
-}
+import com.tarasov.tic_tac_toe.lobby.dto.UserResponse;
+import java.time.Instant;
+import java.util.UUID;
+
+public record InviteReceivedEvent(UUID inviteId, UserResponse from, Instant expiresAt) { }
