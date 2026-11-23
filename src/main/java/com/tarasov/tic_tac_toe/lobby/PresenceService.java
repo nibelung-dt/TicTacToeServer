@@ -82,4 +82,9 @@ public class PresenceService {
                 .sorted(Comparator.comparing(UserResponse::userId))
                 .toList();
     }
+
+    public boolean isOnline(Long userId) {
+        return online.values().stream()
+                .anyMatch(u -> userId.equals(u.userId()));
+    }
 }
