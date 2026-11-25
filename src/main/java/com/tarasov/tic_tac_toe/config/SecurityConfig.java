@@ -1,5 +1,6 @@
 package com.tarasov.tic_tac_toe.config;
 
+import com.tarasov.tic_tac_toe.auth.AuthUser;
 import com.tarasov.tic_tac_toe.auth.UserRepository;
 import com.tarasov.tic_tac_toe.data.UserEntity;
 import org.springframework.context.annotation.Bean;
@@ -10,7 +11,6 @@ import org.springframework.security.config.annotation.authentication.configurati
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
-import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -33,10 +33,11 @@ public class SecurityConfig {
             UserEntity user = userRepository.findByUsername(username)
                     .orElseThrow(() -> new UsernameNotFoundException("User not found: " + username));
 
-            return User.withUsername(user.getUsername())
-                    .password(user.getPassword())
-                    .roles("USER")
-                    .build();
+            return new AuthUser(
+                    user.getId(),
+                    user.getUsername(),
+                    user.getPassword()
+            );
         };
     }
 

@@ -2,7 +2,6 @@ package com.tarasov.tic_tac_toe.lobby.invites;
 
 import com.tarasov.tic_tac_toe.auth.UserRepository;
 import com.tarasov.tic_tac_toe.data.exceptions.InviteException;
-import com.tarasov.tic_tac_toe.data.exceptions.InviteOtherUserOfflineException;
 import com.tarasov.tic_tac_toe.lobby.PresenceService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -37,7 +36,7 @@ public class InvitationServiceImpl implements InvitationService {
         ) throw new InviteException("инвайт уже существует");
 
         // проверяем, в онлайне ли второй пользователь
-        if (!presenceService.isOnline(toUserId)) throw new InviteOtherUserOfflineException();
+        if (!presenceService.isOnline(toUserId)) throw new InviteException("второй пользователь оффлайн");
 
         Invite invite = Invite.pending(fromUserId, toUserId, INVITE_TTL);
         invitesMap.put(invite.id(), invite);
@@ -48,11 +47,23 @@ public class InvitationServiceImpl implements InvitationService {
     @Override
     synchronized public Invite acceptInvite(UUID inviteId, Long acceptingUserId) {
         Invite invite = invitesMap.get(inviteId);
-        if (invite == null) throw new InviteException("приглашения не существует");
-        if (!invite.toUserId().equals(acceptingUserId)) throw new InviteException("toUserId и acceptingUserId не равны");
-        if (!invite.status().equals(Invite.Status.PENDING)) throw new InviteException("одно приглашение уже отправлено");
 
-        if (!invite.expiresAt().isAfter(Instant.now())) throw new InviteException("приглашение просрочено");
+
+        if (invite == null) throw new InviteException("приглашения не существует");
+        if (!invite.toUserId().equals(acceptingUserId)) throw new InviteException("приглашение адресовано другому пользователю");
+        if (!invite.status().equals(Invite.Status.PENDING)) throw new InviteException("приглашение уже обработано");
+        if (!invite.expiresAt().isAfter(Instant.now())) {
+            Invite newInvite = new Invite(
+                    inviteId,
+                    invite.fromUserId(),
+                    invite.toUserId(),
+                    Invite.Status.EXPIRED,
+                    invite.createdAt(),
+                    invite.expiresAt()
+            );
+            invitesMap.put(inviteId, newInvite);
+            throw new InviteException("приглашение просрочено");
+        }
 
         Invite newInvite = new Invite(
                 inviteId,
@@ -71,11 +82,23 @@ public class InvitationServiceImpl implements InvitationService {
         Invite invite = invitesMap.get(inviteId);
 
         if (invite == null) throw new InviteException("инвайта не существует");
-        if (!invite.toUserId().equals(decliningUserId)) throw new InviteException("не равны toUserId и decliningUserId");
-        if (!invite.status().equals(Invite.Status.PENDING)) throw new InviteException("инвайт уже есть");
-        if (!invite.expiresAt().isAfter(Instant.now())) throw new InviteException("инвайт просрочек");
+        if (!invite.toUserId().equals(decliningUserId)) throw new InviteException("приглашение адресовано другому пользователю");
+        if (!invite.status().equals(Invite.Status.PENDING)) throw new InviteException("инвайт уже обработан");
+        if (!invite.expiresAt().isAfter(Instant.now())) {
+            Invite newInvite = new Invite(
+                    inviteId,
+                    invite.fromUserId(),
+                    invite.toUserId(),
+                    Invite.Status.EXPIRED,
+                    invite.createdAt(),
+                    invite.expiresAt()
+            );
+            invitesMap.put(inviteId, newInvite);
 
-        return new Invite(
+            throw new InviteException("инвайт просрочен");
+        }
+
+        Invite newInvite = new Invite(
                 inviteId,
                 invite.fromUserId(),
                 invite.toUserId(),
@@ -83,6 +106,8 @@ public class InvitationServiceImpl implements InvitationService {
                 invite.createdAt(),
                 invite.expiresAt()
         );
+        invitesMap.put(inviteId, newInvite);
+        return newInvite;
     }
 
     @Override
