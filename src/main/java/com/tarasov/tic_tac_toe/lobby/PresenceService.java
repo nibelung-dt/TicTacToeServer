@@ -6,7 +6,6 @@ import com.tarasov.tic_tac_toe.lobby.dto.UserResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
-
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
@@ -83,8 +82,15 @@ public class PresenceService {
                 .toList();
     }
 
+
     public boolean isOnline(Long userId) {
         return online.values().stream()
                 .anyMatch(u -> userId.equals(u.userId()));
+    }
+
+    public synchronized String getUserNameById(Long userId) {
+        UserEntity user = userRepository.findById(userId)
+                .orElseThrow(() -> new UsernameNotFoundException("User not found: " + userId));
+        return user.getUsername();
     }
 }

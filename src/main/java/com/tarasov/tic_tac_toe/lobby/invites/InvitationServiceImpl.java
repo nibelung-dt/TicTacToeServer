@@ -4,6 +4,7 @@ import com.tarasov.tic_tac_toe.auth.UserRepository;
 import com.tarasov.tic_tac_toe.data.exceptions.InviteException;
 import com.tarasov.tic_tac_toe.lobby.PresenceService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import java.time.Duration;
 import java.time.Instant;
@@ -17,6 +18,7 @@ public class InvitationServiceImpl implements InvitationService {
 
     private final UserRepository userRepository;
     private final PresenceService presenceService;
+    private final ApplicationEventPublisher eventPublisher;
 
     private final Map<UUID, Invite> invitesMap = new ConcurrentHashMap<>();
 
@@ -40,6 +42,8 @@ public class InvitationServiceImpl implements InvitationService {
 
         Invite invite = Invite.pending(fromUserId, toUserId, INVITE_TTL);
         invitesMap.put(invite.id(), invite);
+
+        eventPublisher.publishEvent(new InviteCreated(invite));
 
         return invite;
     }
