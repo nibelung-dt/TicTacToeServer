@@ -2,6 +2,7 @@ package com.tarasov.tic_tac_toe.lobby.invites;
 
 import com.tarasov.tic_tac_toe.auth.UserRepository;
 import com.tarasov.tic_tac_toe.data.exceptions.InviteException;
+import com.tarasov.tic_tac_toe.game.GameService;
 import com.tarasov.tic_tac_toe.lobby.PresenceService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
@@ -18,6 +19,7 @@ public class InvitationServiceImpl implements InvitationService {
 
     private final UserRepository userRepository;
     private final PresenceService presenceService;
+    private final GameService gameService;
     private final ApplicationEventPublisher eventPublisher;
 
     private final Map<UUID, Invite> invitesMap = new ConcurrentHashMap<>();
@@ -52,7 +54,6 @@ public class InvitationServiceImpl implements InvitationService {
     synchronized public Invite acceptInvite(UUID inviteId, Long acceptingUserId) {
         Invite invite = invitesMap.get(inviteId);
 
-
         if (invite == null) throw new InviteException("приглашения не существует");
         if (!invite.toUserId().equals(acceptingUserId)) throw new InviteException("приглашение адресовано другому пользователю");
         if (!invite.status().equals(Invite.Status.PENDING)) throw new InviteException("приглашение уже обработано");
@@ -78,6 +79,12 @@ public class InvitationServiceImpl implements InvitationService {
                 invite.expiresAt()
         );
         invitesMap.put(inviteId, newInvite);
+
+        gameService.createGame(
+                invite.fromUserId(),
+                invite.toUserId()
+        );
+
         return newInvite;
     }
 
