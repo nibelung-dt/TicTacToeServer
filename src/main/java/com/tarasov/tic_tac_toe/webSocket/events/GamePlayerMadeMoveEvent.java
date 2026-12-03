@@ -9,5 +9,5 @@ import java.util.UUID;
 public record GamePlayerMadeMoveEvent(
         UUID gameSessionId,
         UserResponse user,
-        ArrayList<CellType> gridList
+        ArrayList<CellType> gridList //TODO пусть присылает номер клетки
 ) { }

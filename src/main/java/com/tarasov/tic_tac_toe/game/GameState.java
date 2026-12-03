@@ -1,7 +1,6 @@
 package com.tarasov.tic_tac_toe.game;
 
 import com.tarasov.tic_tac_toe.data.CellType;
-
 import java.util.List;
 import java.util.UUID;
 
