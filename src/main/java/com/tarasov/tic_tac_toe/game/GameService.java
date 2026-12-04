@@ -1,6 +1,5 @@
 package com.tarasov.tic_tac_toe.game;
 
-import com.tarasov.tic_tac_toe.game.dto.GameMoveRequest;
 import java.util.UUID;
 
 public interface GameService {

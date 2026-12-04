@@ -31,8 +31,7 @@ public class GameController {
 //    }
 
 
-   // TODO чем отличается @MessageMapping и @PostMapping ? И что здесь правильнее использовать?
-    @MessageMapping("/game/{gameId}/move")
+    @MessageMapping("/game/{gameId}/move") // ход приходит по STOMP, чтобы обновление ушло обоим игрокам одним каналом
     public void gameMakeMove(
             @DestinationVariable UUID gameId,
             GameMoveRequest req,
@@ -41,7 +40,6 @@ public class GameController {
         log.info("GameController: gameMakeMove - gameId = {}, req= {}", gameId, req.cell());
         AuthUser me = (AuthUser) auth.getPrincipal();
 
-        assert me != null; // допустимо ли добавлять такую проверку?
         gameService.makeMove(gameId, req.cell(), me.id());
     }
 

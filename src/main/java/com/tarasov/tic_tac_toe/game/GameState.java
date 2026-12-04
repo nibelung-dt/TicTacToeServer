@@ -6,9 +6,11 @@ import java.util.UUID;
 
 public record GameState(
         UUID gameId,
-        Long userIdFirst,
-        Long userIdSecond,
+        Long playerXId,
+        String playerXusername,
+        Long playerOId,
+        String playerOusername,
         List<CellType> grid,
-        boolean isNextMoveByUserIdFirst,
+        CellType nextTurn,
         GameStatus gameStatus
 ) { }
