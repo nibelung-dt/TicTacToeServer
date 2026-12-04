@@ -44,7 +44,7 @@ public class GameController {
     }
 
     @MessageExceptionHandler(GameException.class)
-    @SendToUser("/queue/errors")
+    @SendToUser(destinations = "/queue/errors", broadcast = false)
     public GameErrorEvent onGameError(GameException e) {
         return new GameErrorEvent(e.getMessage());
     }
