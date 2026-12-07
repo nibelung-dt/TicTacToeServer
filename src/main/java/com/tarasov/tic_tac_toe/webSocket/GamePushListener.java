@@ -29,24 +29,24 @@ public class GamePushListener {
 
         try {
             messagingTemplate.convertAndSendToUser(
-                    event.gameState().playerXusername(),   // кому
+                    event.gameState().playerXUsername(),   // кому
                     "/queue/gameStarted",        // куда (без /user)
                     payloadUser1
             );
-            log.info("GamePushListener: Game {} pushed to {}", event.gameState().gameId(), event.gameState().playerXusername());
+            log.info("GamePushListener: Game {} pushed to {}", event.gameState().gameId(), event.gameState().playerXUsername());
         } catch (Exception e) {
-            log.error("GamePushListener: Failed to push game {} to {}", event.gameState().gameId(), event.gameState().playerXusername(), e);
+            log.error("GamePushListener: Failed to push game {} to {}", event.gameState().gameId(), event.gameState().playerXUsername(), e);
         }
 
         try {
             messagingTemplate.convertAndSendToUser(
-                    event.gameState().playerOusername(),   // кому
+                    event.gameState().playerOUsername(),   // кому
                     "/queue/gameStarted",        // куда (без /user)
                     payloadUser2
             );
-            log.info("GamePushListener: Game {} pushed to {}", event.gameState().gameId(), event.gameState().playerOusername());
+            log.info("GamePushListener: Game {} pushed to {}", event.gameState().gameId(), event.gameState().playerOUsername());
         } catch (Exception e) {
-            log.error("GamePushListener: Failed to game {} to {}", event.gameState().gameId(), event.gameState().playerOusername(), e);
+            log.error("GamePushListener: Failed to game {} to {}", event.gameState().gameId(), event.gameState().playerOUsername(), e);
         }
     }
 
@@ -56,32 +56,32 @@ public class GamePushListener {
 
         try {
             messagingTemplate.convertAndSendToUser(
-                    event.gameState().playerXusername(),   // кому
+                    event.gameState().playerXUsername(),   // кому
                     "/queue/madeMove",        // куда (без /user)
                     payload
             );
             if (!presenceService.isOnline(event.gameState().playerXId())) {
-                log.info("GamePushListener: onMadeMove: gameId {}, playerXusername = {} is offline",
-                        event.gameState().gameId(), event.gameState().playerXusername());
+                log.info("GamePushListener: onMadeMove: gameId {}, playerXUsername = {} is offline",
+                        event.gameState().gameId(), event.gameState().playerXUsername());
             }
         } catch (Exception e) {
             log.error("GamePushListener: onMadeMove: Failed to push game {} to {}",
-                    event.gameState().gameId(), event.gameState().playerXusername(), e);
+                    event.gameState().gameId(), event.gameState().playerXUsername(), e);
         }
 
         try {
             messagingTemplate.convertAndSendToUser(
-                    event.gameState().playerOusername(),   // кому
+                    event.gameState().playerOUsername(),   // кому
                     "/queue/madeMove",        // куда (без /user)
                     payload
             );
             if (!presenceService.isOnline(event.gameState().playerOId())) {
-                log.info("GamePushListener: onMadeMove: gameId {}, playerOusername = {} is offline",
-                        event.gameState().gameId(), event.gameState().playerOusername());
+                log.info("GamePushListener: onMadeMove: gameId {}, playerOUsername = {} is offline",
+                        event.gameState().gameId(), event.gameState().playerOUsername());
             }
         } catch (Exception e) {
             log.error("GamePushListener: onMadeMove: Failed to push game {} to {}",
-                    event.gameState().gameId(), event.gameState().playerOusername(), e);
+                    event.gameState().gameId(), event.gameState().playerOUsername(), e);
         }
     }
 }

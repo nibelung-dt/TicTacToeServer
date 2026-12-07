@@ -6,7 +6,6 @@ import com.tarasov.tic_tac_toe.data.UserEntity;
 import com.tarasov.tic_tac_toe.data.exceptions.GameException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
-import org.springframework.security.core.parameters.P;
 import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.List;
@@ -115,9 +114,9 @@ public class GameServiceImpl implements GameService {
         GameState newState = new GameState(
                 gameId,
                 currentGameState.playerXId(),
-                currentGameState.playerXusername(),
+                currentGameState.playerXUsername(),
                 currentGameState.playerOId(),
-                currentGameState.playerOusername(),
+                currentGameState.playerOUsername(),
                 newGrid.stream().toList(),
                 nextMoveSymbol, // актуально только при статусе IN_PROGRESS
                 newStatus

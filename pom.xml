@@ -66,6 +66,13 @@
 			<groupId>org.thymeleaf.extras</groupId>
 			<artifactId>thymeleaf-extras-springsecurity6</artifactId>
 		</dependency>
+		<!-- OpenAPI + Swagger UI. 3.x — линейка под Spring Boot 4.x,
+		     3.2.0 собрана против Boot 4.1.2 (наша версия). -->
+		<dependency>
+			<groupId>org.springdoc</groupId>
+			<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+			<version>3.2.0</version>
+		</dependency>
 
 		<dependency>
 			<groupId>com.h2database</groupId>

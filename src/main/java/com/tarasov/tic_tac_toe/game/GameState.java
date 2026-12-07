@@ -7,9 +7,9 @@ import java.util.UUID;
 public record GameState(
         UUID gameId,
         Long playerXId,
-        String playerXusername,
+        String playerXUsername,
         Long playerOId,
-        String playerOusername,
+        String playerOUsername,
         List<CellType> grid,
         CellType nextTurn,
         GameStatus gameStatus

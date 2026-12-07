@@ -66,6 +66,15 @@ public class SecurityConfig {
                         // Сам handshake открыт: аутентификация происходит в STOMP CONNECT
                         // (JWT в заголовке Authorization), см. JwtChannelInterceptor
                         .requestMatchers("/ws", "/ws/**").permitAll()
+                        // Swagger UI и сгенерированное описание API
+                        .requestMatchers(
+                                "/swagger-ui.html",
+                                "/swagger-ui/**",
+                                "/v3/api-docs",
+                                "/v3/api-docs/**",
+                                "/v3/api-docs.yaml",
+                                "/webjars/**"
+                        ).permitAll()
                         .anyRequest().authenticated()
                 )
                 .httpBasic(basic -> basic.disable())
