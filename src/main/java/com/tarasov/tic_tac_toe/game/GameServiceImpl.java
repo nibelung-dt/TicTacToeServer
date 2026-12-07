@@ -22,6 +22,7 @@ public class GameServiceImpl implements GameService {
 
     private final ApplicationEventPublisher eventPublisher;
     private final UserRepository userRepository;
+    private final GameStatusHandler gameStatusHandler;
 
     // при выполнении хода будем заменять GameState. Пока так, а потом посмотрим
     private final ConcurrentHashMap<UUID, GameState> games = new ConcurrentHashMap<>();
@@ -63,6 +64,11 @@ public class GameServiceImpl implements GameService {
     ) {
         //TODO подумать над оптимизацией
         GameState newState = applyMove(gameId, cell, userId);
+        //TODO здесь вызвать специальный метод для проверки, кто победил, а потом решить, какое ивент отправлять?
+
+
+
+
         eventPublisher.publishEvent(new MadeMoveEvent(newState));
     }
 
@@ -104,6 +110,8 @@ public class GameServiceImpl implements GameService {
         List<CellType> newGrid = new ArrayList<>(currentGameState.grid());
         newGrid.set(cell, currentUserSymbol);
 
+        GameStatus newStatus = gameStatusHandler.checkStatus(newGrid, currentUserSymbol);
+
         GameState newState = new GameState(
                 gameId,
                 currentGameState.playerXId(),
@@ -111,8 +119,8 @@ public class GameServiceImpl implements GameService {
                 currentGameState.playerOId(),
                 currentGameState.playerOusername(),
                 newGrid.stream().toList(),
-                nextMoveSymbol,
-                currentGameState.gameStatus()
+                nextMoveSymbol, // актуально только при статусе IN_PROGRESS
+                newStatus
         );
         games.put(gameId, newState);
 
